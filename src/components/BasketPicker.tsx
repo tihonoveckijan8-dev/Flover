@@ -1,0 +1,18 @@
+'use client';
+import {useMemo,useRef,useState} from 'react';
+import {Search,Plus,Minus,Check,ArrowRight,X} from 'lucide-react';
+import type {Product} from '@/db/schema';
+import {ProductVisual} from './ProductVisual';
+import {formatPrice} from '@/lib/format';
+export type BatchLine={productId:number;quantity:number};
+export function BasketPicker({products,existing,onConfirm,onBack}:{products:Product[];existing:Map<number,number>;onConfirm:(lines:BatchLine[])=>Promise<boolean>;onBack:()=>void}){
+ const [q,setQ]=useState(''),[tab,setTab]=useState('all'),[chosen,setChosen]=useState<Record<number,number>>({}),[busy,setBusy]=useState(false),[error,setError]=useState('');const lock=useRef(false);
+ const list=useMemo(()=>products.filter(p=>p.inStock&&p.category!=='service'&&(tab==='all'||tab==='bouquets'&&['bouquets','mono'].includes(p.category)||tab==='stems'&&p.category==='stems'||tab==='gifts'&&['accessories','dried','vases'].includes(p.category))&&(p.name+' '+p.botanicalName).toLowerCase().includes(q.trim().toLowerCase())),[products,q,tab]);
+ const lines=Object.entries(chosen).filter(([,n])=>n>0).map(([id,n])=>({productId:Number(id),quantity:n}));const value=lines.reduce((s,l)=>s+(products.find(p=>p.id===l.productId)?.price??0)*l.quantity,0);
+ const change=(id:number,n:number)=>setChosen(v=>({...v,[id]:Math.max(0,n)}));
+ async function submit(){if(lock.current||!lines.length)return;lock.current=true;setBusy(true);setError('');try{if(await onConfirm(lines))onBack();else setError('Не удалось добавить подборку. Попробуйте ещё раз.')}finally{lock.current=false;setBusy(false)}}
+ return <div className="pick-products"><p>Отметьте любые товары и укажите нужное количество — ограничений нет. В корзину добавится вся подборка.</p><div className="search-field"><Search size={16}/><input aria-label="Поиск товаров для корзины" type="search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Название или цветок"/>{q&&<button aria-label="Очистить поиск товаров" onClick={()=>setQ('')}><X size={13}/></button>}</div>
+ <div className="pick-tabs" aria-label="Тип товаров">{[['all','Все'],['bouquets','Букеты'],['stems','Поштучно'],['gifts','Для дома']].map(([id,label])=><button type="button" key={id} aria-pressed={tab===id} onClick={()=>setTab(id)}>{label}</button>)}</div>
+ <div className="pick-list">{list.map(p=>{const n=chosen[p.id]??0;return <div className={`pick-row${n?' picked':''}`} key={p.id}><label><input type="checkbox" checked={n>0} disabled={busy} onChange={e=>change(p.id,e.target.checked?Math.max(1,n):0)} aria-label={'Выбрать: '+p.name}/><span className="pick-check">{n>0&&<Check size={12}/>}</span><ProductVisual product={p} className="pick-thumb" sizes="44px"/><span className="pick-text"><strong>{p.name}</strong><small>{formatPrice(p.price)}{existing.get(p.id)?` · уже в корзине: ${existing.get(p.id)}`:''}</small></span></label><div className="mini-step"><button type="button" aria-label={'Меньше: '+p.name} disabled={!n||busy} onClick={()=>change(p.id,n-1)}><Minus/></button><output>{n}</output><button type="button" aria-label={'Больше: '+p.name} disabled={busy} onClick={()=>change(p.id,n+1)}><Plus/></button></div></div>})}{!list.length&&<p className="pick-empty">Ничего не найдено. Измените запрос.</p>}</div>
+ <div className="pick-foot"><div><span>Выбрано позиций: <b>{lines.length}</b></span><strong>{formatPrice(value)}</strong></div>{error&&<p role="alert" className="form-error">{error}</p>}<button type="button" className="button-sand full-button" disabled={!lines.length||busy} onClick={submit}>{busy?'Добавляем…':'Добавить выбранное'}<ArrowRight size={15}/></button><button type="button" className="quiet-button" onClick={onBack} disabled={busy}>Назад в корзину</button></div></div>;
+}

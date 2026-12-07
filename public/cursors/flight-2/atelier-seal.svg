@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 148 148"><defs><path id="letters" d="M 74 14 a 60 60 0 1 1 -0.01 0"/></defs><g fill="none" stroke="#aeb89f"><circle cx="74" cy="74" r="70" stroke-width=".7"/><circle cx="74" cy="74" r="52.8" stroke-width=".7"/></g><text fill="#d3d6c0" font-family="Georgia,serif" font-size="9.3" letter-spacing="2.2" textLength="374" lengthAdjust="spacing"><textPath xlink:href="#letters">FLOREA · ATELIER BOTANIQUE · MOSCOU · </textPath></text><g transform="translate(31 32) scale(.68)"><g fill="#495442" stroke="#c7cbb0" stroke-width="1.1"><path d="M73 78Q87 82 109 98Q91 95 74 86Z"/><path d="M74 82Q89 92 106 110Q86 103 70 88Z"/><path d="M70 84Q82 97 91 111Q77 106 65 90Z"/></g><g fill="none" stroke="#c7cbb0" stroke-width=".9"><path d="M74 85L101 105M77 84L104 96M71 87L87 105"/></g><path d="M41 46C40 37 44 31 51 31C61 30 64 39 64 46C68 53 76 55 79 67C81 76 79 83 88 92C77 90 67 89 59 82C50 74 49 66 47 59C44 54 41 52 41 46Z" fill="#495442" stroke="#c7cbb0" stroke-width="1.15"/>
+ <path d="M42 47C43 54 47 58 51 59C56 58 62 52 62 46C67 56 71 69 78 77C73 83 77 86 81 89C68 85 57 78 53 70C49 63 49 58 45 55Z" fill="#495442"/>
+ <path d="M43 46Q50 45 59 40Q64 51 55 63Q46 60 43 46Z" fill="#495442"/>
+ <path d="M47 51Q51 52 57 47Q56 55 53 57Q49 56 47 51Z" fill="#495442" opacity=".88"/><path d="M43 36Q50 27 59 35Q51 34 44 42Z" fill="#495442"/>
+ <path d="M56 35Q62 39 62 47" fill="none" stroke="#c7cbb0" stroke-width="2"/>
+ <path d="M44 44L2.3 21.7Q2 20.4 3.5 20.9L46.7 41.8Z" fill="#495442" stroke="#c7cbb0" stroke-width=".85"/>
+ <path d="M3.5 21.1L44 42.5" stroke="#c7cbb0" stroke-width=".7"/>
+ <path d="M45 43C47 40 51 39 54 40" fill="none" stroke="#c7cbb0" stroke-width="1.6"/>
+ <circle cx="49.4" cy="42.1" r="3.4" fill="#495442" stroke="#c7cbb0" stroke-width="1"/><circle cx="48.7" cy="41.2" r="1" fill="#495442"/>
+ <g fill="none" stroke="#c7cbb0" stroke-width=".9" opacity=".8"><path d="M46 49l3 2 2-3m0 4 3 2 2-4m-9 3 3 2 2-2m1 3 3 1 2-3M55 66q4 5 7 5m-6-1 7 6m-3-4 8 6m-8 0 7 5M72 78l8 7"/></g><path d="M60 64C71 43 85 21 111 10C100 25 89 45 73 62Z" fill="#495442" stroke="#c7cbb0" stroke-width="1.1"/>
+ <path d="M60 62C69 43 83 24 96 15C102 11 109 6 116 4C111 14 107 24 101 31C106 26 112 21 118 17C111 31 105 40 94 50L103 44C94 57 83 65 70 69C65 71 60 68 60 62Z" fill="#495442" stroke="#c7cbb0" stroke-width="1.1"/>
+ <g fill="none" stroke="#c7cbb0" stroke-width="1.05" opacity=".87"><path d="M64 65Q88 36 112 9M68 65Q92 43 111 24M73 64Q94 49 103 36M78 62L97 49M63 61Q77 40 89 31"/></g>
+ <g fill="none" stroke="#c7cbb0" stroke-width="1.15" opacity=".9"><path d="M66 62Q83 39 104 18M71 62Q92 43 106 31M63 58Q77 35 88 28"/></g></g></svg>

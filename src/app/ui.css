@@ -1,0 +1,67 @@
+/* Florea — tactile controls. Hover 150–200 ms, panels 250–350 ms, cubic-bezier(.16,1,.3,1), transform/opacity only. */
+:root{--press:cubic-bezier(.16,1,.3,1)}
+
+/* ---------- Buttons: thin 1px rim, inner top light, physical press ---------- */
+.button-sand,.outlined-button,.filter-button,.card-quick,.bag-button,.promo-form button,.receipt-open,.plate-arrows button,.icon-button,.qty-step,.bb-stepper button,.bb-wrap{
+ border:1px solid rgba(219,230,205,.26);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.18);
+ transition:transform 160ms var(--press),border-color 170ms var(--press),background-color 170ms var(--press),box-shadow 170ms var(--press),color 150ms;
+}
+.button-sand,.outlined-button{border-radius:10px}
+.button-sand:active:not(:disabled),.outlined-button:active:not(:disabled),.filter-button:active:not(:disabled),.promo-form button:active:not(:disabled),.receipt-open:active,.plate-arrows button:active,.icon-button:active,.qty-step:active:not(:disabled),.bb-stepper button:active:not(:disabled),.bb-wrap:active{transform:scale(.97)}
+/* hover: soft fill rising from the bottom edge + arrow slides 3–4px */
+.button-sand,.outlined-button{position:relative;overflow:hidden;isolation:isolate}
+.button-sand::before,.outlined-button::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.05) 55%,rgba(255,255,255,0));transform:scaleY(0);transform-origin:bottom;transition:transform 190ms var(--press)}
+@media(hover:hover){.button-sand:hover:not(:disabled)::before,.outlined-button:hover:not(:disabled)::before{transform:scaleY(1)}}
+.button-sand>svg:last-child,.outlined-button>svg:last-child,.hero-study-link svg,.text-link svg{transition:transform 170ms var(--press)}
+@media(hover:hover){.button-sand:hover:not(:disabled)>svg:last-child,.outlined-button:hover:not(:disabled)>svg:last-child{transform:translateX(3px)}}
+.button-sand{border-radius:10px}
+.add-button{border-radius:10px}
+@media(prefers-reduced-motion:reduce){.button-sand::before,.outlined-button::before{transition:none;transform:none}}
+
+/* ---------- Custom select: blurred panel, 7px gap, grows from the trigger ---------- */
+.ui-select{position:relative;display:inline-block}
+.ui-select-trigger{display:flex;align-items:center;gap:9px;min-height:36px;padding:8px 12px;border-radius:10px;background:#17251d;color:#dce4d2;font-size:12px;white-space:nowrap}
+.ui-select-trigger:hover{border-color:rgba(219,230,205,.45)}
+.ui-select-trigger svg{color:#9db19d;transition:transform 200ms var(--press)}
+.ui-select.is-open .ui-select-trigger svg{transform:rotate(180deg)}
+.ui-select-panel{position:absolute;left:0;top:calc(100% + 7px);z-index:60;min-width:100%;max-height:260px;overflow:auto;margin:0;padding:5px;list-style:none;
+ background:rgba(21,32,24,.88);backdrop-filter:blur(14px) saturate(130%);-webkit-backdrop-filter:blur(14px) saturate(130%);
+ border:1px solid rgba(215,230,200,.17);border-radius:12px;
+ box-shadow:0 4px 10px -4px rgba(0,0,0,.45),0 16px 32px -12px rgba(0,0,0,.55),0 32px 64px -24px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.07);
+ transform-origin:top left;animation:ui-pop 280ms var(--press)}
+@keyframes ui-pop{from{opacity:0;transform:scale(.96) translateY(-3px)}to{opacity:1;transform:none}}
+.ui-select-panel li button{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;padding:8px 10px;border:0;border-radius:8px;background:transparent;color:#cfd8c6;font-size:12.5px;text-align:left;transition:background-color 140ms var(--press),color 140ms;cursor:pointer}
+.ui-select-panel li button:hover,.ui-select-panel li button:focus-visible{background:rgba(198,207,184,.13);color:#f2f5ec}
+.ui-select-panel li button.is-selected{color:#e9efdd}
+.ui-select-panel li button.is-selected svg{color:#c6cfb8}
+.sort-control .ui-select-trigger{background:transparent;border-color:transparent;color:#aeb9a8;padding:7px 4px}
+.sort-control .ui-select-trigger:hover{border-color:rgba(219,230,205,.25)}
+.sort-control .ui-select-panel{min-width:190px}
+@media(prefers-reduced-motion:reduce){.ui-select-panel{animation:none}.ui-select-trigger svg{transition:none}}
+
+/* ---------- Floating-label fields: soft focus ring, label lifts and shrinks ---------- */
+.ff{position:relative;display:block}
+.ff input,.ff textarea{width:100%;min-width:0;background:#111a14;border:1px solid rgba(187,203,176,.28);border-radius:10px;color:#f0eee2;padding:17px 13px 5px;font-size:13.5px;outline:none;transition:border-color 180ms var(--press),box-shadow 180ms var(--press),background-color 180ms;box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+.ff textarea{resize:vertical;min-height:76px}
+.ff label{position:absolute;left:13px;top:12px;pointer-events:none;color:#93a691;font-size:13px;transition:top 170ms var(--press),font-size 170ms var(--press),color 170ms,letter-spacing 170ms;white-space:nowrap}
+.ff input:focus,.ff textarea:focus{border-color:rgba(198,207,184,.55);background:#101c15;box-shadow:inset 0 1px 2px rgba(0,0,0,.18),0 0 0 3px rgba(198,207,184,.13)}
+.ff input:focus~label,.ff input:not(:placeholder-shown)~label,.ff textarea:focus~label,.ff textarea:not(:placeholder-shown)~label,.ff.is-filled label{top:6px;font-size:9.5px;letter-spacing:.09em;text-transform:uppercase;color:#a9bd9e}
+.ff input:focus~label,.ff textarea:focus~label{color:#c6cfb8}
+.ff input::placeholder,.ff textarea::placeholder{color:transparent}
+.plain-form input:not([type=checkbox]),.cart-form input:not([type=checkbox]),.cart-form textarea,.promo-form input{border-radius:10px}
+.promo-form .ff{flex:1}.promo-form .ff input{padding:11px 13px 3px;font-size:13px}.promo-form .ff label{top:10px;font-size:12px}
+
+/* ---------- Custom checkbox: stroke-drawn tick ---------- */
+.ui-check{display:flex;align-items:flex-start;gap:10px;cursor:pointer;color:#aebda9;font-size:11.5px;line-height:1.65}
+.ui-check input{position:absolute;opacity:0;width:1px;height:1px}
+.ui-check-box{flex:none;display:grid;place-items:center;width:19px;height:19px;margin-top:1px;border:1px solid rgba(215,230,200,.4);border-radius:6px;background:#111a14;color:#20291f;box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:background-color 170ms var(--press),border-color 170ms var(--press),transform 140ms var(--press)}
+.ui-check-box svg path{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset 200ms var(--press) 40ms}
+.ui-check input:checked~.ui-check-box{background:#c6cfb8;border-color:#c6cfb8}
+.ui-check input:checked~.ui-check-box svg path{stroke-dashoffset:0}
+.ui-check input:focus-visible~.ui-check-box{box-shadow:0 0 0 3px rgba(198,207,184,.25);border-color:#c6cfb8}
+.ui-check:active .ui-check-box{transform:scale(.94)}
+@media(prefers-reduced-motion:reduce){.ui-check-box svg path{transition:none;stroke-dashoffset:0}}
+/* Every enabled control gets the same physical press. */
+button:active:not(:disabled){transform:scale(.97)}
+.bb-stem-add:active:not(:disabled){transform:scale(.97)}
